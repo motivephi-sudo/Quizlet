@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disability Insurance Study — WA State Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161922;
+    --surface2: #1e2330;
+    --border: #2a3040;
+    --accent: #f5c842;
+    --accent2: #4ade80;
+    --accent3: #60a5fa;
+    --accent4: #f87171;
+    --text: #e8eaf0;
+    --muted: #6b7590;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--text); font-weight: 400; }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    background: var(--accent);
+    color: #0d0f14;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .header-progress {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .header-progress strong { color: var(--accent2); }
+
+  /* NAV TABS */
+  nav {
+    display: flex;
+    gap: 4px;
+    padding: 12px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  nav button {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav button.active {
+    background: var(--accent);
+    color: #0d0f14;
+  }
+  nav button:hover:not(.active) {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  /* MAIN */
+  main { padding: 28px 24px; max-width: 900px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .section-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  /* ==================== FLASHCARDS ==================== */
+  .fc-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .fc-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .category-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .flashcard-wrapper {
+    perspective: 1200px;
+    width: 100%;
+    height: 300px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    user-select: none;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .flashcard-wrapper.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+  .fc-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    text-align: center;
+  }
+  .fc-front {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+  }
+  .fc-back {
+    background: linear-gradient(135deg, #1a2540 0%, #1e2d20 100%);
+    border: 1px solid #2a4035;
+    transform: rotateY(180deg);
+  }
+  .fc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .fc-front .fc-label { color: var(--accent); }
+  .fc-back .fc-label { color: var(--accent2); }
+  .fc-term {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .fc-def {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .fc-hint {
+    margin-top: 20px;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .fc-category-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(245,200,66,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(245,200,66,0.2);
+  }
+
+  .fc-nav {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  .btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary { background: var(--accent); color: #0d0f14; }
+  .btn-primary:hover { background: #ffd055; transform: translateY(-1px); }
+  .btn-ghost {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--border); }
+  .btn-green { background: var(--accent2); color: #0d0f14; }
+  .btn-green:hover { background: #6ee7a0; }
+  .btn-red { background: var(--accent4); color: #fff; }
+  .btn-red:hover { background: #f99; }
+  .btn-blue { background: var(--accent3); color: #0d0f14; }
+  .btn-blue:hover { background: #93c5fd; }
+
+  .fc-known-bar {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ==================== QUIZ ==================== */
+  .quiz-progress-bar {
+    width: 100%;
+    height: 5px;
+    background: var(--surface2);
+    border-radius: 3px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .quiz-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .quiz-qnum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+  .quiz-question {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quiz-opt {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    text-align: left;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(245,200,66,0.07);
+  }
+  .quiz-opt.correct {
+    border-color: var(--accent2);
+    background: rgba(74,222,128,0.12);
+    color: var(--accent2);
+  }
+  .quiz-opt.wrong {
+    border-color: var(--accent4);
+    background: rgba(248,113,113,0.1);
+    color: var(--accent4);
+  }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-explain {
+    margin-top: 14px;
+    padding: 14px;
+    background: rgba(96,165,250,0.08);
+    border: 1px solid rgba(96,165,250,0.2);
+    border-radius: 8px;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: var(--accent3);
+    display: none;
+  }
+  .quiz-explain.show { display: block; }
+  .quiz-score-panel {
+    text-align: center;
+    padding: 48px 28px;
+    display: none;
+  }
+  .quiz-score-panel.show { display: block; }
+  .score-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .score-label { font-size: 1rem; color: var(--muted); margin-bottom: 28px; }
+  .score-breakdown {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .score-stat {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    min-width: 100px;
+  }
+  .score-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .score-stat .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  /* ==================== MATCHING ==================== */
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .match-card {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: center;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+  }
+  .match-card:hover:not(.matched):not(.disabled) {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .match-card.selected {
+    border-color: var(--accent);
+    background: rgba(245,200,66,0.1);
+    color: var(--accent);
+  }
+  .match-card.matched {
+    border-color: var(--accent2);
+    background: rgba(74,222,128,0.1);
+    color: var(--accent2);
+    cursor: default;
+    opacity: 0.7;
+  }
+  .match-card.wrong-shake {
+    animation: shake 0.4s ease;
+    border-color: var(--accent4);
+    background: rgba(248,113,113,0.1);
+  }
+  .match-card .term-type {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 0.55rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}
+  }
+  .match-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .match-score strong { color: var(--accent2); }
+
+  /* ==================== CHEAT SHEET ==================== */
+  .cheat-section {
+    margin-bottom: 28px;
+  }
+  .cheat-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cheat-heading .icon { font-size: 0.9rem; }
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .cheat-table tr { border-bottom: 1px solid var(--border); }
+  .cheat-table tr:last-child { border-bottom: none; }
+  .cheat-table td {
+    padding: 9px 12px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .cheat-table td:first-child {
+    font-weight: 600;
+    color: var(--accent3);
+    width: 38%;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+  }
+  .cheat-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .cheat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    overflow-x: auto;
+  }
+  .number-highlight {
+    display: inline-block;
+    background: rgba(245,200,66,0.15);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin: 0 2px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 2px;
+  }
+  .pill-green { background: rgba(74,222,128,0.15); color: var(--accent2); border: 1px solid rgba(74,222,128,0.25); }
+  .pill-yellow { background: rgba(245,200,66,0.15); color: var(--accent); border: 1px solid rgba(245,200,66,0.25); }
+  .pill-red { background: rgba(248,113,113,0.15); color: var(--accent4); border: 1px solid rgba(248,113,113,0.25); }
+  .pill-blue { background: rgba(96,165,250,0.15); color: var(--accent3); border: 1px solid rgba(96,165,250,0.25); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    main { padding: 18px 16px; }
+    .fc-term { font-size: 1.1rem; }
+    .match-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-big { font-size: 2.8rem; }
+  }
+
+  /* Animations */
+  .fade-in {
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Filter buttons */
+  .filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(245,200,66,0.1);
+  }
+
+  .quiz-cat-select {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DISAB<span>STUDY</span></div>
+  <div class="badge">WA STATE</div>
+  <div class="header-progress" id="headerProgress">Cards mastered: <strong>0</strong></div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('flashcards')">🃏 Flashcards</button>
+  <button onclick="showTab('quiz')">📝 Quiz</button>
+  <button onclick="showTab('match')">🧩 Match Game</button>
+  <button onclick="showTab('cheatsheet')">📋 Cheat Sheet</button>
+</nav>
+
+<main>
+
+<!-- ==================== FLASHCARDS ==================== -->
+<div id="flashcards" class="section active fade-in">
+  <div class="section-title">Flashcards</div>
+  <div class="section-sub">Click the card to flip. Mark as known or review again.</div>
+
+  <div class="fc-controls">
+    <select class="category-select" id="fcCategory" onchange="filterCategory()">
+      <option value="all">All Categories</option>
+      <option value="definitions">Definitions</option>
+      <option value="provisions">Mandatory Provisions</option>
+      <option value="provisions-opt">Optional Provisions</option>
+      <option value="disability-types">Types of Disability</option>
+      <option value="income">Disability Income</option>
+      <option value="business">Business Uses</option>
+      <option value="social-security">Social Security</option>
+      <option value="medical">Medical Plans</option>
+      <option value="wa-laws">WA State Laws</option>
+      <option value="numbers">Key Numbers & Timeframes</option>
+    </select>
+    <div>
+      <button class="filter-btn active" id="filterAll" onclick="setFilter('all')">All</button>
+      <button class="filter-btn" id="filterReview" onclick="setFilter('review')">Review</button>
+      <button class="filter-btn" id="filterKnown" onclick="setFilter('known')">Known ✓</button>
+    </div>
+    <div class="fc-counter" id="fcCounter">1 / 80</div>
+  </div>
+
+  <div class="flashcard-wrapper" id="flashcard" onclick="flipCard()">
+    <div class="flashcard-inner" id="flashcardInner">
+      <div class="fc-face fc-front">
+        <div class="fc-label">TERM</div>
+        <div class="fc-term" id="fcTerm">Loading...</div>
+        <div class="fc-category-tag" id="fcCatTag">—</div>
+        <div class="fc-hint">Click to reveal</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-label">DEFINITION</div>
+        <div class="fc-def" id="fcDef">...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-nav">
+    <button class="btn btn-ghost" onclick="prevCard()">← Prev</button>
+    <button class="btn btn-red" onclick="markCard('review')">🔄 Review Again</button>
+    <button class="btn btn-green" onclick="markCard('known')">✓ Got It</button>
+    <button class="btn btn-ghost" onclick="nextCard()">Next →</button>
+  </div>
+  <div class="fc-known-bar" id="fcKnownBar"></div>
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<div id="quiz" class="section fade-in">
+  <div class="section-title">Practice Quiz</div>
+  <div class="section-sub">Test your knowledge with multiple choice questions.</div>
+
+  <div class="quiz-cat-select" id="quizCatSelect">
+    <button class="filter-btn active" data-cat="all" onclick="setQuizCat(this,'all')">All Topics</button>
+    <button class="filter-btn" data-cat="provisions" onclick="setQuizCat(this,'provisions')">Provisions</button>
+    <button class="filter-btn" data-cat="disability-types" onclick="setQuizCat(this,'disability-types')">Disability Types</button>
+    <button class="filter-btn" data-cat="income" onclick="setQuizCat(this,'income')">Disability Income</button>
+    <button class="filter-btn" data-cat="numbers" onclick="setQuizCat(this,'numbers')">Numbers</button>
+    <button class="filter-btn" data-cat="wa-laws" onclick="setQuizCat(this,'wa-laws')">WA Laws</button>
+    <button class="filter-btn" data-cat="business" onclick="setQuizCat(this,'business')">Business Uses</button>
+  </div>
+
+  <div id="quizArea">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+    <div class="quiz-card fade-in" id="quizCard">
+      <div class="quiz-qnum" id="quizQNum">QUESTION 1 OF 20</div>
+      <div class="quiz-question" id="quizQ">Loading...</div>
+      <div class="quiz-options" id="quizOpts"></div>
+      <div class="quiz-explain" id="quizExplain"></div>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn btn-ghost" id="quizNextBtn" onclick="nextQuizQ()" style="display:none">Next Question →</button>
+    </div>
+  </div>
+
+  <div class="quiz-score-panel" id="quizScorePanel">
+    <div class="score-big" id="scoreNum">0%</div>
+    <div class="score-label">Final Score</div>
+    <div class="score-breakdown">
+      <div class="score-stat"><div class="num" id="scoreCorrect" style="color:var(--accent2)">0</div><div class="lbl">Correct</div></div>
+      <div class="score-stat"><div class="num" id="scoreWrong" style="color:var(--accent4)">0</div><div class="lbl">Wrong</div></div>
+      <div class="score-stat"><div class="num" id="scoreTotal" style="color:var(--accent3)">0</div><div class="lbl">Total</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">Try Again</button>
+  </div>
+</div>
+
+<!-- ==================== MATCHING ==================== -->
+<div id="match" class="section fade-in">
+  <div class="section-title">Match Game</div>
+  <div class="section-sub">Match each term with its correct definition. Select one term and one definition.</div>
+  <div class="match-score">Matched: <strong id="matchScore">0</strong> / <span id="matchTotal">0</span></div>
+  <div class="match-grid" id="matchGrid"></div>
+  <button class="btn btn-primary" onclick="startMatch()">New Round</button>
+</div>
+
+<!-- ==================== CHEAT SHEET ==================== -->
+<div id="cheatsheet" class="section fade-in">
+  <div class="section-title">Quick Reference Cheat Sheet</div>
+  <div class="section-sub">Key numbers, timelines, and concepts — disability-focused.</div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">⏱</span> Critical Timeframes to Memorize</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Notice of Claim</td><td>Must be given within <span class="number-highlight">20 days</span> of date of loss</td></tr>
+        <tr><td>Claim Forms</td><td>Insurer must send within <span class="number-highlight">15 days</span> of notice</td></tr>
+        <tr><td>Proof of Loss</td><td>Filed within <span class="number-highlight">90 days</span> of date of loss</td></tr>
+        <tr><td>Time of Payment</td><td>Insurer pays <span class="number-highlight">immediately</span> after proof of loss (disability: at least monthly)</td></tr>
+        <tr><td>Legal Actions</td><td>No sooner than <span class="number-highlight">60 days</span> after proof; statute of limitations = <span class="number-highlight">3 years</span></td></tr>
+        <tr><td>Grace Period</td><td><span class="number-highlight">7 days</span> weekly / <span class="number-highlight">10 days</span> monthly / <span class="number-highlight">31 days</span> 30+ day plans (no interest charged)</td></tr>
+        <tr><td>Reinstatement Response</td><td>Insurer must respond within <span class="number-highlight">45 days</span> or policy auto-reinstates</td></tr>
+        <tr><td>Incontestability</td><td>Policy in force <span class="number-highlight">2 years</span> → insurer cannot contest (CONTESTABLE period = first 2 years)</td></tr>
+        <tr><td>Probationary Period</td><td>Usually <span class="number-highlight">30 days</span> — no coverage for sickness (accidents covered after elimination period)</td></tr>
+        <tr><td>Recurrent Disability</td><td>Must recur within a certain time (e.g., <span class="number-highlight">90 days</span>) from return to work to skip new elimination period</td></tr>
+        <tr><td>Free Look / Exam Period</td><td>Minimum <span class="number-highlight">10 days</span> (insurer has 30 days to refund or pays 10% penalty)</td></tr>
+        <tr><td>Partial Disability Benefit</td><td>50% of monthly benefit for max <span class="number-highlight">6 months</span></td></tr>
+        <tr><td>Physical Exam (Insurer)</td><td>Every <span class="number-highlight">6 months</span> if receiving benefits</td></tr>
+        <tr><td>Social Security Elimination</td><td><span class="number-highlight">5-month</span> waiting period for SSDI; after <span class="number-highlight">24 months</span> on SSDI → eligible for Medicare</td></tr>
+        <tr><td>SSDI Qualification</td><td>Must be unable to work in <span class="number-highlight">any gainful</span> occupation for <span class="number-highlight">12+ months</span> or expected to result in death</td></tr>
+        <tr><td>SS Fully Insured</td><td>Worked <span class="number-highlight">40 quarters</span> (10 years) paying SS taxes</td></tr>
+        <tr><td>WA Medigap Pre-existing</td><td>Max exclusion <span class="number-highlight">90 days</span> (3 months) — WA is safer than ISO standard of 180 days</td></tr>
+        <tr><td>WA Open Enrollment</td><td><span class="number-highlight">6 months</span> after enrolling in Part B (age 65+) — cannot be denied Medigap</td></tr>
+        <tr><td>WA Medigap Grace Period</td><td>Minimum <span class="number-highlight">31 days</span> regardless of payment mode</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">📊</span> Key Percentages & Benefit Limits</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Max Indiv. Disability Benefit</td><td><span class="number-highlight">2/3 (67%)</span> of gross income — tax-free if individual pays own premium</td></tr>
+        <tr><td>Group Short-Term Benefit</td><td>Up to <span class="number-highlight">80%</span> of salary (taxable — employer pays premium) = net ~2/3</td></tr>
+        <tr><td>Group Long-Term Benefit</td><td><span class="number-highlight">2/3</span> of gross salary; purchased with after-tax dollars → benefit not taxable</td></tr>
+        <tr><td>Group Short-Term Max Period</td><td>Up to <span class="number-highlight">2 years</span></td></tr>
+        <tr><td>Group Long-Term Period</td><td>More than 2 years, up to about <span class="number-highlight">5 years</span></td></tr>
+        <tr><td>Group Employment Probation</td><td><span class="number-highlight">30-90 days</span> before eligible for group coverage</td></tr>
+        <tr><td>Residual Benefit Limit</td><td>Pays until insured reaches <span class="number-highlight">80%</span> of former gross salary or end of benefit period</td></tr>
+        <tr><td>Coinsurance (Major Medical)</td><td>Usually <span class="number-highlight">20%</span> or <span class="number-highlight">30%</span> after deductible</td></tr>
+        <tr><td>Metallic Plans — Platinum</td><td>Insurer pays <span class="number-highlight">90%</span> / consumer pays 10%</td></tr>
+        <tr><td>Metallic Plans — Gold</td><td>Insurer pays <span class="number-highlight">80%</span> / consumer pays 20%</td></tr>
+        <tr><td>Metallic Plans — Silver</td><td>Insurer pays <span class="number-highlight">70%</span> / consumer pays 30%</td></tr>
+        <tr><td>Metallic Plans — Bronze</td><td>Insurer pays <span class="number-highlight">60%</span> / consumer pays 40%</td></tr>
+        <tr><td>BOE Tax Treatment</td><td>Premiums are <span class="number-highlight">tax-deductible</span> to business; benefits are taxable (used to pay deductible expenses)</td></tr>
+        <tr><td>Key Person Tax Treatment</td><td>Premiums are <span class="number-highlight">NOT</span> tax-deductible; benefits received income <span class="number-highlight">tax-free</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">🏷</span> Definitions of Disability (Own → Any Occupation)</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Own Occupation</td><td>Unable to perform duties of YOUR OWN occupation — EASIEST to qualify, MOST protective, most expensive. Surgeon with sprained ankle = qualifies even if they can teach.</td></tr>
+        <tr><td>Regular Occupation</td><td>Broader definition — surgeon with stroke gets benefits until able to work again or benefit period ends.</td></tr>
+        <tr><td>Any Occupation</td><td>Unable to perform ANY occupation for which reasonably suited by education/training/experience. HARDEST to qualify — surgeon with sprained ankle does NOT qualify.</td></tr>
+        <tr><td>Reasonable Occupation</td><td>Expands "Any" — if you can do any occupation you BECOME reasonably suited for, policy won't pay.</td></tr>
+        <tr><td>Combination</td><td>Often 2-year Own Occupation, then switches to Any Occupation (lowers premium).</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">📜</span> 13 Mandatory Provisions (Standard/Uniform)</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>1. Entire Contract</td><td>Policy = policy + application + endorsements + riders. No unilateral changes once issued.</td></tr>
+        <tr><td>2. Time Limit on Defenses</td><td>Incontestability after 2 years (except non-payment/fraud). Lying about tobacco/age/gender = NOT material.</td></tr>
+        <tr><td>3. Grace Period</td><td>7/10/31 days depending on payment mode. No interest charged.</td></tr>
+        <tr><td>4. Reinstatement</td><td>45 days to respond; new 10-day probation for sickness; 2-year time limit resets.</td></tr>
+        <tr><td>5. Notice of Claim</td><td>20 days from date of loss. Notifying agent is acceptable.</td></tr>
+        <tr><td>6. Claim Forms</td><td>Insurer sends within 15 days. If no forms → written statement acceptable.</td></tr>
+        <tr><td>7. Proof of Loss</td><td>90 days from date of loss. Legal incapacity can extend or waive.</td></tr>
+        <tr><td>8. Time of Payment</td><td>Immediately after proof of loss. Disability income: at least monthly.</td></tr>
+        <tr><td>9. Payment of Claims</td><td>To owner, beneficiary, or estate. Can assign to provider (Assignment of Benefits).</td></tr>
+        <tr><td>10. Legal Actions</td><td>No suit sooner than 60 days after proof; statute of limitations = 3 years.</td></tr>
+        <tr><td>11. Physical Exam/Autopsy</td><td>Insurer may require exam every 6 months. Autopsy at insurer's expense (unless prohibited by law).</td></tr>
+        <tr><td>12. Change of Beneficiary</td><td>Policy owner's right. Must be in writing + approved by insurer (endorsement).</td></tr>
+        <tr><td>13. (Implied) Conformity</td><td>Policy conforms to state laws where insured resides.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">🔧</span> Optional Provisions (Protect Insurer)</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Change of Occupation</td><td>More hazardous → benefit lowered. Less hazardous → premium refund + reduced premium.</td></tr>
+        <tr><td>Misstatement of Age/Gender</td><td>Benefits adjusted. Time Limit on Defenses does NOT apply. Policy cannot be canceled.</td></tr>
+        <tr><td>Illegal Occupation</td><td>Not covered if engaged in illegal occupation. Criminal acts not covered.</td></tr>
+        <tr><td>Intoxicants/Narcotics</td><td>Not covered if under influence, unless under doctor's care.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">💼</span> Business Uses of Disability Income</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Key Person/Partner</td><td>Business owns policy; premium NOT deductible; business = beneficiary; benefit tax-free; covers any key person.</td></tr>
+        <tr><td>Buy-Sell (Buy-Out)</td><td>Covers owners/partners; installment benefit + lump sum; premium NOT deductible; benefit tax-free; drawn up by attorney.</td></tr>
+        <tr><td>Business Overhead Expense (BOE)</td><td>Covers BUSINESS expenses (rent, utilities, wages) NOT owner's income. Benefits paid 1-2 years. Premiums ARE deductible; benefits ARE taxable (used on deductible expenses).</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">🩺</span> Disability Income Riders & Provisions</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Elimination Period (Waiting Period)</td><td>Time between onset and when benefits start. Longer = lower premium. Options: 30, 60, 90 days+. Benefits paid in arrears.</td></tr>
+        <tr><td>Waiver of Premium</td><td>Waives premium payments after insured has been disabled for a period of time.</td></tr>
+        <tr><td>COLA Rider</td><td>Adjusts benefits using Consumer Price Index (CPI). Annual increase offered; insured may turn down.</td></tr>
+        <tr><td>Guaranteed Insurability Option (GIO)</td><td>a.k.a. Future Increase Option. Can increase coverage as income grows WITHOUT evidence of insurability.</td></tr>
+        <tr><td>Benefit Period</td><td>How long benefits are paid. Can be 5 years, to age 65, or for life.</td></tr>
+        <tr><td>Partial Disability</td><td>Can't perform 1+ duties → 50% benefit for up to 6 months.</td></tr>
+        <tr><td>Residual Disability</td><td>Returns to work at reduced income → benefits proportional to income loss until 80% of former salary.</td></tr>
+        <tr><td>Recurrent Disability</td><td>Same disability recurs → no new elimination period if within required timeframe (e.g., 90 days).</td></tr>
+        <tr><td>Presumptive Disability</td><td>Loss of sight, hearing, speech, or 2 limbs → presumed total & permanent. Benefits immediate; exam not required.</td></tr>
+        <tr><td>Multiple Indemnity Rider</td><td>Benefits multiplied (100%, 200%, 300%) if loss occurs in specific way (e.g., common carrier).</td></tr>
+        <tr><td>Refund Provision</td><td>Return of premium at specific intervals minus claims paid. Refund is not taxable income.</td></tr>
+        <tr><td>Rehabilitation Benefits</td><td>Pays rehab costs AND guarantees benefits won't be reduced for participating in rehab.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">🏛</span> WA State — Disability-Specific Laws</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Group Policies</td><td>Generally non-occupational (work injuries excluded — Workers' Comp covers those). Individual = occupational (24/7).</td></tr>
+        <tr><td>Guaranteed Renewable</td><td>Guaranteed to age 65; cannot cancel except non-payment/fraud. Premiums CAN increase on classification basis only.</td></tr>
+        <tr><td>Preexisting Conditions</td><td>May be excluded from disability income or for short period from medigap plans. Medical/AHCA cannot exclude pre-existing.</td></tr>
+        <tr><td>Proof of Notice</td><td>Insurer only needs to prove notice was MAILED to last known address, not that insured received it.</td></tr>
+        <tr><td>WA State Mandatory Provisions</td><td>48.20.032–.152: 13 standard provisions MUST be included in disability policies; tested on both general and state law portions.</td></tr>
+        <tr><td>Workers' Comp (WA)</td><td>Employers responsible for all premiums. Workers ALSO contribute via payroll deduction. Covers medical, disability income, death, rehabilitation.</td></tr>
+        <tr><td>WA Medigap Open Enrollment</td><td>6 months after Part B enrollment (age 65+) — cannot be denied. (National = also 6 months.)</td></tr>
+        <tr><td>WA Medigap Pre-existing</td><td>Max 90-day exclusion (more protective than ISO 180-day standard).</td></tr>
+        <tr><td>WA No Exclusions (Replacing)</td><td>284-66-170: No exclusions when REPLACING an in-force Medigap policy. Replacement form required.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">📍</span> Common Exclusions in Disability Income</div>
+    <div class="cheat-box" style="font-size:0.83rem;line-height:1.7">
+      <span class="pill pill-red">War / acts of war</span>
+      <span class="pill pill-red">Attempted suicide</span>
+      <span class="pill pill-red">Normal pregnancy</span>
+      <span class="pill pill-red">Criminal / intentional acts</span>
+      <span class="pill pill-red">Pre-existing conditions</span>
+      <span class="pill pill-red">Flying (other than fare-paying passenger)</span>
+      <span class="pill pill-red">Injuries on the job (group plans)</span>
+      <span class="pill pill-red">Alcohol / substance abuse (may limit benefit period)</span>
+      <span class="pill pill-red">Mental limitations (may limit benefit period)</span>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-heading"><span class="icon">💡</span> Quick Memory Tricks</div>
+    <div class="cheat-box">
+      <table class="cheat-table">
+        <tr><td>Claim Timeline Sequence</td><td>Notice (20 days) → Forms (15 days) → Proof (90 days) → Payment (immediate) → Legal Action (60 days min, 3 years max)</td></tr>
+        <tr><td>Grace Period Mnemonic</td><td>"7-10-31": Weekly / Monthly / Over-30-day plans</td></tr>
+        <tr><td>Own vs. Any Occupation</td><td>OWN = easiest to qualify (surgeon w/ ankle = paid). ANY = hardest (surgeon w/ ankle = NOT paid).</td></tr>
+        <tr><td>Key Person vs. BOE</td><td>KEY PERSON = replaces KEY PERSON's income to business. BOE = pays the BUSINESS OVERHEAD expenses.</td></tr>
+        <tr><td>Mandatory vs. Optional Provisions</td><td>MANDATORY = protect the INSURED. OPTIONAL = protect the INSURANCE COMPANY.</td></tr>
+        <tr><td>COLA vs. GIO</td><td>COLA = adjusts benefits already being PAID. GIO = allows buying MORE coverage in the FUTURE.</td></tr>
+        <tr><td>Partial vs. Residual</td><td>PARTIAL = can't do 1+ duties → 50% for 6 months. RESIDUAL = back at work but earning less → proportional benefit.</td></tr>
+        <tr><td>OASDHI Acronym</td><td>Old Age, Survivor, Disability, Health Insurance (= Social Security)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ==================== DATA ====================
+const cards = [
+  // DEFINITIONS
+  {term:"Sickness",def:"An illness or disease that is NOT the result of an accident.",cat:"definitions"},
+  {term:"Accidental Bodily Injury",def:"A bodily injury that is the RESULT of an accident — an occurrence that is unforeseen, unintended, and independent of disease.",cat:"definitions"},
+  {term:"Disability Income Insurance",def:"Also called loss-of-time or indemnity insurance. Replaces income when a disability prevents an individual from working. Maximum coverage is usually 2/3 of gross income, and benefits are income tax-free if the individual pays their own premiums.",cat:"definitions"},
+  {term:"Elimination Period (Waiting Period)",def:"The period of time between the onset of a disability and when benefits begin. A deductible expressed in time rather than dollars. Longer = lower premium. Benefits are paid in arrears.",cat:"definitions"},
+  {term:"Benefit Period",def:"The length of time during which disability benefits will be paid (e.g., 5 years, to age 65, or for life).",cat:"definitions"},
+  {term:"Probationary Period Provision",def:"Time period (usually 30 days) with NO coverage for sickness when a policy first takes effect. Prevents adverse selection. Accidents fully covered after the elimination period; illnesses diagnosed during probation are NEVER covered.",cat:"definitions"},
+  {term:"Presumptive Disability",def:"Disability presumed total and permanent involving loss of sight, hearing, speech, or any two limbs. Insurer waives periodic exams, waives the waiting period, and pays benefits immediately or in a lump sum — even if the insured can work in another occupation.",cat:"definitions"},
+  {term:"Permanent Disability",def:"A disability that is defined as being permanent — not expected to improve.",cat:"definitions"},
+  {term:"Temporary Disability",def:"Occurs when an insured is unable to work while recovering from an illness or injury but is expected to fully recover (e.g., broken foot).",cat:"definitions"},
+  {term:"Insurable Interest",def:"A relationship with a person or thing that will support the issuance of an insurance policy. Must exist at the TIME OF APPLICATION for accident & health policies (does not need to remain for the policy's duration).",cat:"definitions"},
+  {term:"Material Fact",def:"Information that, had it been known, would have caused the insurer to reject the application or issue on substantially different terms (rate-up, surcharge, or exclusion rider).",cat:"definitions"},
+  {term:"Misrepresentation",def:"A lie told by the applicant to the insurance company on the application.",cat:"definitions"},
+  {term:"Concealment",def:"The withholding of facts from an insurance company. Example: not telling the insurer you are switching to a high-risk occupation.",cat:"definitions"},
+  {term:"Representations vs. Warranties",def:"Representations = statements believed to be true (on applications). Warranties = guarantees in writing (in the policy). Applications are representations, not warranties.",cat:"definitions"},
+
+  // MANDATORY PROVISIONS
+  {term:"Entire Contract Provision",def:"The contract consists of the policy, application, endorsements, and riders. No unilateral changes once issued — only valid if approved by an executive officer of the insurer.",cat:"provisions"},
+  {term:"Time Limit on Certain Defenses (Incontestability)",def:"After 2 years in force, the insurer cannot contest or void a claim, nor cancel the policy except for non-payment of premium or fraud. The first 2 years = contestable period. Lying about tobacco/age/gender is NOT material.",cat:"provisions"},
+  {term:"Grace Period",def:"Extends coverage past the due date. No interest charged. 7 days for weekly plans, 10 days for monthly, 31 days for 30+ day plans.",cat:"provisions"},
+  {term:"Reinstatement",def:"Allows a lapsed policy to be put back in force. Insurer must respond within 45 days or the policy is automatically reinstated. Creates a NEW 10-day probation period for sickness and resets the 2-year time limit on defenses.",cat:"provisions"},
+  {term:"Notice of Claim",def:"A written notice of claim must be given to the insurer within 20 days after the date of loss. Notifying the agent is acceptable. Waived in event of legal incapacity.",cat:"provisions"},
+  {term:"Claim Forms",def:"The insurer must send claim forms within 15 days of the notice of claim. If forms are not furnished, the insured may submit a written statement as proof of loss.",cat:"provisions"},
+  {term:"Proof of Loss",def:"The insured has 90 days from the date of loss to file proof of loss. Can be extended or waived in event of legal incapacity.",cat:"provisions"},
+  {term:"Time of Payment of Claim",def:"The insurer must pay claims IMMEDIATELY after proof of loss. Disability income (loss-of-time) benefits must be paid at least MONTHLY.",cat:"provisions"},
+  {term:"Payment of Claims",def:"Made to the owner, beneficiary, or the insured's estate. Medical benefits may be paid directly to the healthcare provider (Assignment of Benefits).",cat:"provisions"},
+  {term:"Legal Actions",def:"No legal action may be started against the insurance company sooner than 60 days after proof of loss is filed. Statute of limitations = 3 years from date proof of loss is filed.",cat:"provisions"},
+  {term:"Physical Exam / Autopsy",def:"Insurer may require a physical exam at reasonable intervals (usually every 6 months) while insured is receiving benefits. In event of death, an autopsy may be sought at the insurer's expense (unless prohibited by law).",cat:"provisions"},
+  {term:"Change of Beneficiary",def:"The policy owner's right to change the beneficiary. Must be in writing and approved by the insurer in the form of an endorsement.",cat:"provisions"},
+
+  // OPTIONAL PROVISIONS
+  {term:"Change of Occupation (Optional)",def:"If insured changes to a MORE hazardous occupation, the income benefit is lowered. If they change to a LESS hazardous occupation, they get a reduced premium AND a refund of premium.",cat:"provisions-opt"},
+  {term:"Misstatement of Age/Gender",def:"Benefits are ADJUSTED (not voided). The insurer pays the benefit the premium would have purchased at the correct age/sex. Time Limit on Certain Defenses does NOT apply. Policy cannot be canceled.",cat:"provisions-opt"},
+  {term:"Illegal Occupation",def:"Optional provision acting as an exclusion — the insured is NOT covered if they are engaged in an illegal occupation. Criminal and illegal acts are NOT covered.",cat:"provisions-opt"},
+  {term:"Intoxicants & Narcotics",def:"Optional provision — insured is NOT covered if under the influence of intoxicants or narcotics, unless under a doctor's care.",cat:"provisions-opt"},
+
+  // DISABILITY TYPES
+  {term:"Own Occupation Definition",def:"Total disability means unable to perform the important duties of YOUR OWN (regular) occupation, even while under physician care. EASIEST to qualify. A surgeon with a sprained ankle would qualify — they can consult but can't perform surgery.",cat:"disability-types"},
+  {term:"Any Occupation Definition",def:"Insured cannot perform ANY occupation for which they are reasonably suited by education, training, or experience. HARDEST to qualify. The sprained ankle surgeon would NOT qualify because they could still work.",cat:"disability-types"},
+  {term:"Regular Occupation",def:"Broader definition than Own. Surgeon with sprained ankle would NOT receive benefits (can still do other work). Surgeon with a stroke would receive benefits until able to work again.",cat:"disability-types"},
+  {term:"Reasonable Occupation",def:"If you can do any occupation you become reasonably suited for (through education/training/experience), the policy will NOT pay.",cat:"disability-types"},
+  {term:"Combination / Split Occupation",def:"Often 2-year Own Occupation definition, then switches to Any Occupation — reduces the premium. A stroke surgeon gets own occupation benefits for 2 years; if then able to teach, benefits stop.",cat:"disability-types"},
+  {term:"Partial Disability",def:"Insured cannot perform ONE OR MORE duties of their occupation but can still work and earn partial income. Provision pays 50% of the monthly benefit for a maximum of SIX MONTHS, in addition to partial income.",cat:"disability-types"},
+  {term:"Residual Disability",def:"Insured returns to work at a REDUCED income following total disability. Benefits are proportional to the income loss (not just 50%). Benefits continue until insured reaches 80% of former gross salary or end of benefit period.",cat:"disability-types"},
+  {term:"Recurrent Disability",def:"Insured returns to work, then becomes disabled again from the SAME cause. No new elimination period required if recurrence is within the required timeframe (e.g., 90 days). Same claim is reopened.",cat:"disability-types"},
+  {term:"Occupational vs. Non-Occupational",def:"Occupational = covers on and off the job (24/7) — individual policies. Non-occupational = group plans; work-related injuries not covered because Workers' Comp covers those.",cat:"disability-types"},
+
+  // DISABILITY INCOME
+  {term:"COLA Rider (Cost of Living Adjustment)",def:"Adjusts benefits already being PAID. Uses the Consumer Price Index (CPI). Annual increases are offered by the insurer and can be turned down by insured. Premiums increase to maintain new coverage.",cat:"income"},
+  {term:"Guaranteed Insurability Option (GIO)",def:"Also called Future Increase Option. Guarantees the insured can purchase additional disability coverage — corresponding with income increases — WITHOUT evidence of insurability. Must still pay the additional premium.",cat:"income"},
+  {term:"Waiver of Premium",def:"Provision included in disability income policies. Waives premium payments after the insured has been disabled for a specified period of time.",cat:"income"},
+  {term:"Multiple Indemnity Rider",def:"Benefits are INCREASED by a stated multiple (100%, 200%, 300%) if the peril occurs in a specific way. Example: 300% if accident is due to plane travel; 200% if due to public transportation (common carriers).",cat:"income"},
+  {term:"Rehabilitation Benefits",def:"Two parts: (1) Pays rehabilitation costs not covered by another insurer. (2) GUARANTEES that participating in physical therapy or rehabilitation will NOT reduce or eliminate disability benefits.",cat:"income"},
+  {term:"Medical Reimbursement Benefit",def:"If the insured is injured in an accident requiring medical treatment but has NO loss of income, this benefit pays for the cost of treatment. Acts as a limited medical policy.",cat:"income"},
+  {term:"Refund / Return of Premium Provision",def:"Refunds a percentage of premiums paid at specific intervals, subtracting claims paid. The refund is NOT taxable income (since premiums were not tax-deductible). No interest accrued.",cat:"income"},
+  {term:"Guaranteed Renewable",def:"Policy is guaranteed to renew to age 65. Can only be canceled for non-payment of premium or fraud. Premiums MAY increase, but only on a CLASSIFICATION basis (e.g., all persons of same age and zip code), not individually.",cat:"income"},
+  {term:"Benefits Paid in Arrears",def:"The insured receives their first benefit check approximately 30 days after the benefit period begins. Example: 30-day elimination period → first check around Day 60. 90-day elimination → first check around Day 120.",cat:"income"},
+  {term:"Non-Duplication of Benefits",def:"Most policies reduce benefits dollar-for-dollar for benefits received from other sources (e.g., Workers' Comp, Social Security). The disability income policy pays excess/secondary over other benefits paid.",cat:"income"},
+
+  // BUSINESS USES
+  {term:"Key Person Disability Insurance",def:"Protects the BUSINESS when an essential employee is unable to work. Business OWNS the policy; business PAYS the premium (NOT tax-deductible); business is the BENEFICIARY; benefit is income TAX-FREE. The person is the insured. Covers any key person — not just owner.",cat:"business"},
+  {term:"Buy-Sell (Buy-Out) Disability Insurance",def:"Agreement to buy out a partner's or owner's interest in a business following disability. Drawn up by attorney or in articles of incorporation. Policy pays installment benefits to corporation for up to a year, then a LUMP SUM. Premiums NOT deductible; benefits received TAX-FREE. Covers OWNERS only.",cat:"business"},
+  {term:"Business Overhead Expense (BOE)",def:"Covers continuing BUSINESS OVERHEAD EXPENSES (rent, utilities, wages, advertising) — NOT the owner's personal income. Pays for 1-2 years. Premiums ARE tax-deductible; benefits ARE taxable (but used to pay tax-deductible expenses, so it balances out).",cat:"business"},
+
+  // SOCIAL SECURITY
+  {term:"OASDHI",def:"Old Age, Survivor, Disability, Health Insurance. Another name for Social Security. Funded by Social Security taxes. Benefit is based on the worker's Primary Insurance Amount (PIA).",cat:"social-security"},
+  {term:"Social Security Fully Insured",def:"Must work 40 quarters (10 years) paying Social Security taxes to be eligible for ALL benefits.",cat:"social-security"},
+  {term:"Social Security Currently Insured",def:"Worked 6 quarters during the last 13 quarters. Pays out some survivor benefits only.",cat:"social-security"},
+  {term:"SSDI Definition of Disability",def:"Unable to engage in ANY GAINFUL OCCUPATION for which reasonably suited by education or training, AND the disability is expected to last 12 months or longer, OR result in death.",cat:"social-security"},
+  {term:"SSDI Elimination Period",def:"FIVE-MONTH waiting period before Social Security Disability Income benefits begin. After 24 consecutive months on SSDI, the insured becomes eligible for Medicare.",cat:"social-security"},
+  {term:"Primary Insurance Amount (PIA)",def:"The basis for most Social Security benefits. Based on average earnings level, updated and published annually. Most SS benefits are a percentage of the worker's PIA.",cat:"social-security"},
+
+  // MEDICAL PLANS
+  {term:"HMO (Health Maintenance Organization)",def:"Pre-paid health plan with a gatekeeper system. Members must use network providers and get referrals from their Primary Care Doctor (PCP). Pays 100% minus copays for covered care; pays $0 out of network. Capitation fee pays doctors a fixed monthly amount per subscriber regardless of services used.",cat:"medical"},
+  {term:"PPO (Preferred Provider Organization)",def:"Members can see in-network providers at reduced cost or out-of-network providers at higher cost. No referral required. More flexibility than an HMO.",cat:"medical"},
+  {term:"Major Medical Insurance",def:"Designed to cover CATASTROPHIC or high-cost medical needs. Features: deductible, high limits, co-insurance, and stop-loss provisions. Offered on a reimbursement basis.",cat:"medical"},
+  {term:"Stop-Loss / Out-of-Pocket Maximum",def:"Once total out-of-pocket costs exceed a specific amount (e.g., $5,000), the insurer pays 100% of remaining eligible expenses. Only covers in-network and approved costs. Premium is still owed.",cat:"medical"},
+  {term:"Coinsurance",def:"After the deductible is met, the insured pays a percentage of expenses (usually 20% or 30%). Purpose: to prevent overuse of benefits by making the claimant share the cost.",cat:"medical"},
+  {term:"Copay",def:"Fixed dollar amount the patient pays at the time of service (usually ~$20). Does not change based on services. Common in managed care plans (HMOs/PPOs).",cat:"medical"},
+  {term:"Deductible",def:"The first specified dollars of expense the insured must pay before the insurer pays. Purpose for insurer: eliminate small claims. Purpose for consumer: lower premiums.",cat:"medical"},
+  {term:"10 Essential Health Benefits (ACA)",def:"Required to be covered by all ACA plans: 1.Outpatient 2.Emergency 3.Hospitalization 4.Maternity 5.Mental Health/Substance Abuse 6.Prescription Drugs 7.Rehab 8.Lab 9.Preventive/Wellness 10.Pediatric (including dental/vision to age 19)",cat:"medical"},
+  {term:"Long-Term Care Insurance (LTCI)",def:"Pays a daily benefit toward long-term care costs (nursing home, home health, etc.) in exchange for premiums. Can pay per day up to a maximum amount OR per day up to a total number of years.",cat:"medical"},
+  {term:"Activities of Daily Living (ADLs)",def:"Eating, dressing, bathing, toileting, transferring, and continence. Inability to perform ADLs is a benefit trigger for Long-Term Care Insurance (Custodial Care). Cognitive impairment is also a trigger.",cat:"medical"},
+  {term:"Skilled (Nursing) Care vs. Custodial Care",def:"Skilled = required daily by a skilled medical practitioner (RN on duty 24 hours). Custodial = personal care; helps with ADLs — not medical. Most needed by elderly. This is the most common type of LTC benefit.",cat:"medical"},
+
+  // WA LAWS
+  {term:"WA Medigap Open Enrollment",def:"For 6 months immediately following enrollment in Part B (age 65+), persons cannot be denied Medigap insurance. (48.66.025)",cat:"wa-laws"},
+  {term:"WA Medigap Pre-existing Condition Exclusion",def:"Maximum exclusion of 90 days (3 months) for pre-existing conditions. A pre-existing condition is one for which medical advice was given or treatment recommended within 3 months before coverage date. WA is more protective than the ISO standard of 180 days.",cat:"wa-laws"},
+  {term:"WA No Exclusions When Replacing (284-66-170)",def:"No exclusions are permitted when REPLACING an in-force Medigap policy. A replacement form must be filled out, signed, and the original left with the beneficiary.",cat:"wa-laws"},
+  {term:"WA Medigap Guaranteed Renewable",def:"All Medigap policies in WA must be guaranteed renewable. Carrier may not cancel or non-renew for any reason other than non-payment of premium or fraud. Premiums may increase only on a classification basis.",cat:"wa-laws"},
+  {term:"WA Medigap Grace Period",def:"All Medicare Supplement and Long-Term Care policies in WA must have a minimum 31-day grace period regardless of the mode of premium payment.",cat:"wa-laws"},
+  {term:"WA Workers' Compensation",def:"Employers are responsible for paying all Workers' Comp premiums to the State of WA. However, workers ALSO contribute through payroll deduction (unlike most states). Covers medical, disability income, death, and rehabilitation.",cat:"wa-laws"},
+  {term:"Proof of Notice (WA)",def:"If any notice is mailed to an insured, the insurance company is NOT required to prove the insured actually received it — only that it was mailed to the last known address. Cancellations/denials must state the actual reason in clear language.",cat:"wa-laws"},
+  {term:"WA 13 Standard/Mandatory Provisions (48.20.032-.152)",def:"These 13 mandatory provisions must be included in all individual disability (health) insurance policies. They will be tested on BOTH the general content portion AND the State's Law portion of the disability pre-licensing exam.",cat:"wa-laws"},
+
+  // KEY NUMBERS
+  {term:"Notice of Claim — How many days?",def:"20 DAYS from the date of loss (Step 1 in the claims process).",cat:"numbers"},
+  {term:"Claim Forms — How many days?",def:"Insurer must send forms within 15 DAYS of notice of claim.",cat:"numbers"},
+  {term:"Proof of Loss — How many days?",def:"90 DAYS from the date of loss.",cat:"numbers"},
+  {term:"Legal Action — Minimum wait after proof of loss?",def:"60 DAYS minimum; 3-YEAR statute of limitations.",cat:"numbers"},
+  {term:"Grace Period — Monthly plans?",def:"10 DAYS (no interest charged).",cat:"numbers"},
+  {term:"Grace Period — 30+ day plans?",def:"31 DAYS (no interest charged).",cat:"numbers"},
+  {term:"Reinstatement — How many days for insurer to respond?",def:"45 DAYS. If no response, policy is automatically reinstated.",cat:"numbers"},
+  {term:"Incontestability Period",def:"2 YEARS. After 2 years in force, insurer cannot contest (except non-payment/fraud).",cat:"numbers"},
+  {term:"Max Individual Disability Benefit",def:"2/3 (67%) of gross income — because benefits are income tax-free.",cat:"numbers"},
+  {term:"SSDI Waiting Period",def:"5 MONTHS before SSDI benefits begin. After 24 months on SSDI, eligible for Medicare.",cat:"numbers"},
+  {term:"Partial Disability Benefit Period",def:"50% of monthly benefit for a maximum of 6 MONTHS.",cat:"numbers"},
+  {term:"WA Medigap Pre-existing Exclusion Period",def:"Maximum 90 DAYS (3 months) — more protective than ISO standard of 180 days.",cat:"numbers"},
+  {term:"WA Medigap Open Enrollment Window",def:"6 MONTHS after enrolling in Part B (age 65+) — cannot be denied Medigap.",cat:"numbers"},
+];
+
+// ==================== FLASHCARD STATE ====================
+let currentCards = [...cards];
+let fcIndex = 0;
+let cardStatus = {};
+let fcFilter = 'all';
+let fcCategory = 'all';
+
+function getFilteredCards() {
+  let filtered = cards.filter(c => fcCategory === 'all' || c.cat === fcCategory);
+  if (fcFilter === 'review') filtered = filtered.filter(c => cardStatus[cards.indexOf(c)] === 'review');
+  if (fcFilter === 'known') filtered = filtered.filter(c => cardStatus[cards.indexOf(c)] === 'known');
+  return filtered;
+}
+
+function renderCard() {
+  currentCards = getFilteredCards();
+  if (currentCards.length === 0) {
+    document.getElementById('fcTerm').textContent = 'No cards in this filter!';
+    document.getElementById('fcDef').textContent = 'Try selecting a different filter.';
+    document.getElementById('fcCatTag').textContent = '—';
+    document.getElementById('fcCounter').textContent = '0 / 0';
+    return;
+  }
+  if (fcIndex >= currentCards.length) fcIndex = 0;
+  const card = currentCards[fcIndex];
+  document.getElementById('fcTerm').textContent = card.term;
+  document.getElementById('fcDef').textContent = card.def;
+  document.getElementById('fcCatTag').textContent = card.cat.replace(/-/g,' ').toUpperCase();
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${currentCards.length}`;
+  // Unflip
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderKnownBar();
+  updateHeaderProgress();
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+function nextCard() { fcIndex = (fcIndex + 1) % Math.max(1, currentCards.length); renderCard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + Math.max(1,currentCards.length)) % Math.max(1,currentCards.length); renderCard(); }
+
+function markCard(status) {
+  if (currentCards.length === 0) return;
+  const card = currentCards[fcIndex];
+  const origIdx = cards.indexOf(card);
+  cardStatus[origIdx] = status;
+  nextCard();
+}
+
+function filterCategory() {
+  fcCategory = document.getElementById('fcCategory').value;
+  fcIndex = 0;
+  renderCard();
+}
+
+function setFilter(f) {
+  fcFilter = f;
+  fcIndex = 0;
+  ['filterAll','filterReview','filterKnown'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(f === 'all' ? 'filterAll' : f === 'review' ? 'filterReview' : 'filterKnown').classList.add('active');
+  renderCard();
+}
+
+function renderKnownBar() {
+  const bar = document.getElementById('fcKnownBar');
+  const known = Object.values(cardStatus).filter(s=>s==='known').length;
+  const review = Object.values(cardStatus).filter(s=>s==='review').length;
+  bar.innerHTML = `
+    <span style="font-size:0.75rem;color:var(--muted)">
+      <span style="color:var(--accent2)">✓ ${known} known</span> &nbsp;·&nbsp;
+      <span style="color:var(--accent4)">↺ ${review} review</span> &nbsp;·&nbsp;
+      <span style="color:var(--muted)">${cards.length - known - review} untouched</span>
+    </span>`;
+}
+
+function updateHeaderProgress() {
+  const known = Object.values(cardStatus).filter(s=>s==='known').length;
+  document.getElementById('headerProgress').innerHTML = `Cards mastered: <strong>${known}</strong>`;
+}
+
+// ==================== QUIZ DATA ====================
+const quizBank = [
+  // PROVISIONS
+  {q:"What is the minimum grace period for a disability policy with monthly premium payments?",opts:["7 days","10 days","31 days","30 days"],ans:1,exp:"The grace period is 7 days for weekly, 10 days for monthly, and 31 days for plans with payment periods over 30 days. No interest is charged during the grace period.",cat:"provisions"},
+  {q:"How long does the insured have to file a Notice of Claim after a date of loss?",opts:["10 days","15 days","20 days","30 days"],ans:2,exp:"Notice of Claim must be given within 20 days of the date of loss. Notifying the agent is acceptable. This is waived in the event of legal incapacity.",cat:"provisions"},
+  {q:"If an insurer does not send claim forms within the required period after receiving a notice of claim, the insured may:",opts:["Cancel their policy","File suit immediately","Submit a written statement as proof of loss","Wait until the insurer provides the forms"],ans:2,exp:"The insurer must send claim forms within 15 days. If not furnished, the insured may submit a written statement to satisfy proof of loss.",cat:"provisions"},
+  {q:"How long does the insured have to file Proof of Loss?",opts:["20 days","60 days","90 days","1 year"],ans:2,exp:"Proof of Loss must be filed within 90 days of the date of loss.",cat:"provisions"},
+  {q:"Under the Time Limit on Certain Defenses provision, after how long can the insurer NOT contest a claim?",opts:["1 year","2 years","3 years","5 years"],ans:1,exp:"After 2 years in force, the insurer cannot contest the policy or void a claim (except for non-payment or fraud). The first 2 years are the contestable period.",cat:"provisions"},
+  {q:"A reinstated disability policy establishes a new probationary period for sickness of:",opts:["7 days","10 days","30 days","45 days"],ans:1,exp:"A reinstated policy establishes a NEW 10-day probation period for sickness. Accidents are covered immediately after the elimination period.",cat:"provisions"},
+  {q:"Under the Legal Actions provision, how soon can legal action be taken after filing proof of loss?",opts:["Immediately","At least 20 days","At least 60 days","At least 90 days"],ans:2,exp:"No legal action may be started sooner than 60 days after proof of loss is filed. The statute of limitations is 3 years from the date proof of loss is filed.",cat:"provisions"},
+  {q:"Which mandatory provision states that the policy cannot be changed unilaterally after it is issued?",opts:["Consideration Clause","Entire Contract","Insuring Agreement","Conformity with State Statutes"],ans:1,exp:"The Entire Contract provision states the contract is made up of the policy, application, endorsements, and riders. No changes are valid unless approved by an executive officer of the insurer.",cat:"provisions"},
+  {q:"Mandatory provisions are designed to protect:",opts:["The insurance company","The producer","The insured/consumer","The state"],ans:2,exp:"Mandatory (Uniform/Standard) provisions were put together with the intention of PROTECTING THE INSURED (consumer). Optional provisions protect the insurance company.",cat:"provisions"},
+  {q:"The Probationary Period is usually how long?",opts:["10 days","30 days","60 days","90 days"],ans:1,exp:"The probationary period is usually 30 days. During this time, there is no coverage for sickness. Injuries from accidents are covered after the elimination period. Illnesses diagnosed during probation are NEVER covered.",cat:"provisions"},
+  // DISABILITY TYPES
+  {q:"Under the Own Occupation definition, a surgeon who sprains their ankle and cannot perform surgery but can consult with patients would:",opts:["Not qualify for benefits","Qualify for partial benefits only","Still qualify for full disability benefits","Qualify only under the Any Occupation definition"],ans:2,exp:"Under Own Occupation, total disability means unable to perform the duties of YOUR OWN occupation. The surgeon can't perform surgery — the main duty — so they STILL qualify for full benefits even while consulting.",cat:"disability-types"},
+  {q:"Under the Any Occupation definition, a surgeon who sprains their ankle and cannot perform surgery but can still consult:",opts:["Qualifies for full disability benefits","Qualifies for partial disability benefits","Does NOT qualify for disability benefits","Qualifies under the Own Occupation clause only"],ans:2,exp:"Under Any Occupation, the insured must be unable to work in ANY occupation for which they are reasonably suited. Since the surgeon can still consult (earning income), they do NOT qualify.",cat:"disability-types"},
+  {q:"Which occupation definition is the EASIEST for a disabled insured to qualify for benefits?",opts:["Any Occupation","Reasonable Occupation","Regular Occupation","Own Occupation"],ans:3,exp:"Own Occupation is the most protective and easiest to qualify for — you only need to be unable to do YOUR OWN job's important duties. It is also the most expensive.",cat:"disability-types"},
+  {q:"The Partial Disability provision pays what percentage of the monthly benefit, and for how long?",opts:["25% for 3 months","50% for 6 months","75% for 12 months","100% for 3 months"],ans:1,exp:"The Partial Disability provision pays 50% of the monthly benefit for a maximum period of SIX MONTHS (in addition to whatever partial income the insured earns).",cat:"disability-types"},
+  {q:"The Residual Disability provision differs from Partial Disability in that:",opts:["It pays a flat 50% for 6 months","It is proportional to income loss and more beneficial","It requires a new elimination period","It only applies to total disability"],ans:1,exp:"Residual Disability pays proportionally to the REDUCTION in income (not a flat 50%). Benefits continue until the insured reaches 80% of former gross salary or the end of the benefit period — making it more beneficial than Partial Disability.",cat:"disability-types"},
+  {q:"Presumptive Disability involves which of the following?",opts:["A disability lasting exactly 12 months","Loss of sight, hearing, speech, or any 2 limbs","Any disability requiring surgery","A disability that requires an elimination period to be met"],ans:1,exp:"Presumptive Disability is presumed total and permanent when there is loss of sight, hearing, speech, or any two limbs. The insurer waives the waiting period and periodic exams; benefits are immediate.",cat:"disability-types"},
+  {q:"A recurrent disability allows an insured to avoid a new elimination period if the disability recurs within:",opts:["6 months","The same calendar year","A required timeframe specified in the policy (e.g., 90 days)","2 years"],ans:2,exp:"The disability must recur within the timeframe specified in the policy (often 90 days) from the insured's return to work. The same claim is reopened rather than a new claim filed.",cat:"disability-types"},
+  // INCOME
+  {q:"If an individual pays their own disability income premium, the benefits are:",opts:["Taxable as ordinary income","Partially taxable","Not taxable (income tax-free)","Taxable as capital gains"],ans:2,exp:"Disability income benefits are income TAX-FREE if the INDIVIDUAL pays their own premiums. This is why coverage is limited to 2/3 of gross income — so they won't make more money while disabled than working.",cat:"income"},
+  {q:"The maximum disability income benefit for an individual policy is typically:",opts:["50% of gross income","2/3 (67%) of gross income","80% of gross income","100% of gross income"],ans:1,exp:"The maximum is usually 2/3 (two-thirds) of the insured's gross income. This prevents over-indemnification — the insured shouldn't make more money disabled than working.",cat:"income"},
+  {q:"The COLA rider uses which index to adjust disability benefits?",opts:["Dow Jones Industrial Average","Consumer Price Index (CPI)","Producer Price Index","S&P 500"],ans:1,exp:"The COLA (Cost of Living Adjustment) rider uses the Consumer Price Index (CPI) to make annual adjustments to benefits already being paid. Coverage increases are offered by the insurer and can be turned down.",cat:"income"},
+  {q:"The Guaranteed Insurability Option (GIO) allows an insured to:",opts:["Lock in premiums for life","Purchase additional coverage without evidence of insurability","Change from individual to group coverage","Avoid paying premiums after 2 years"],ans:1,exp:"The GIO (Future Increase Option) guarantees the insured can purchase ADDITIONAL disability coverage corresponding to income increases WITHOUT evidence of insurability. The insured must pay the additional premium.",cat:"income"},
+  {q:"Business Overhead Expense (BOE) insurance is designed to cover:",opts:["The business owner's personal income","Business overhead expenses like rent, utilities, and wages","The cost of buying out a disabled partner","Key employees' salaries"],ans:1,exp:"BOE covers continuing BUSINESS overhead expenses — rent, lease, utilities, advertising, wages — NOT the owner's personal income. It allows the business to remain open while the owner recovers.",cat:"income"},
+  // NUMBERS
+  {q:"The Social Security disability waiting period is:",opts:["30 days","90 days","5 months","12 months"],ans:2,exp:"Social Security Disability Income (SSDI) has a FIVE-MONTH waiting (elimination) period before benefits begin. After 24 consecutive months on SSDI, the insured becomes eligible for Medicare.",cat:"numbers"},
+  {q:"To qualify for Social Security Disability Income, the disability must be expected to last at least:",opts:["6 months","9 months","12 months","24 months"],ans:2,exp:"For SSDI, the beneficiary must be unable to engage in any gainful occupation AND the disability must be expected to last 12 months or longer, OR result in death.",cat:"numbers"},
+  {q:"To be 'fully insured' under Social Security, a worker must have worked:",opts:["10 quarters","20 quarters","40 quarters","60 quarters"],ans:2,exp:"A worker must have worked 40 quarters (10 years) paying Social Security taxes to be fully insured and eligible for all Social Security benefits.",cat:"numbers"},
+  {q:"Under an individual disability income policy, benefits are typically paid in:",opts:["Advance (before the month begins)","Arrears (after the period passes)","Semi-annual lump sums","Annual installments"],ans:1,exp:"Benefits are paid IN ARREARS — the first check comes approximately 30 days after the benefit period begins. For a 30-day elimination period, the first check arrives around Day 60.",cat:"numbers"},
+  {q:"Under the Reinstatement provision, how long does the insurer have to respond before the policy is automatically reinstated?",opts:["10 days","20 days","30 days","45 days"],ans:3,exp:"The insurer must respond within 45 days of the reinstatement application, or the policy is automatically reinstated.",cat:"numbers"},
+  // WA LAWS
+  {q:"In Washington State, the maximum exclusion period for pre-existing conditions on a Medigap policy is:",opts:["30 days","60 days","90 days","180 days"],ans:2,exp:"In Washington State, the maximum pre-existing condition exclusion for Medigap policies is 90 DAYS (3 months). This is more protective than the ISO standard of 180 days. Washington makes it safer for the consumer.",cat:"wa-laws"},
+  {q:"In Washington, open enrollment for Medigap (during which an applicant cannot be denied) lasts for:",opts:["30 days after turning 65","3 months after Part A enrollment","6 months after Part B enrollment","1 year after Medicare eligibility"],ans:2,exp:"Open enrollment for Medigap in Washington is 6 MONTHS immediately following enrollment in Part B (age 65+). During this period, applicants cannot be denied Medigap insurance.",cat:"wa-laws"},
+  {q:"Under WA 284-66-170, when REPLACING an in-force Medigap policy:",opts:["No exclusions are permitted","Pre-existing conditions can be excluded for 30 days","Pre-existing conditions can be excluded for 90 days","The insurer can deny the application"],ans:0,exp:"When REPLACING an in-force Medigap policy, NO EXCLUSIONS are permitted. A replacement form must be filled out, signed, and the original left with the beneficiary.",cat:"wa-laws"},
+  {q:"In Washington, Workers' Compensation premiums are paid by:",opts:["Employers only","Employees only","Both employers and employees","The state government"],ans:2,exp:"In Washington State, employers are responsible for all Workers' Comp premiums to the State of WA. However, workers ALSO contribute to the cost through payroll deduction.",cat:"wa-laws"},
+  {q:"How many mandatory provisions must be included in individual disability policies in Washington?",opts:["8","10","13","15"],ans:2,exp:"WA State requires 13 mandatory provisions (48.20.032 through .152) to be included in individual disability health insurance policies. These will be tested on BOTH the general content and state law portions of the exam.",cat:"wa-laws"},
+  // BUSINESS
+  {q:"For Key Person disability insurance, which of the following is true?",opts:["The employee owns the policy","The premium is tax-deductible to the business","The benefit is received income tax-free by the business","The employee is the beneficiary"],ans:2,exp:"In Key Person disability: Business OWNS the policy, business PAYS the premium (NOT deductible), business is the BENEFICIARY, and the BENEFIT is received income tax-FREE. The insured is the key person (employee).",cat:"business"},
+  {q:"Which business disability coverage is designed to pay the company's rent, utilities, and employee salaries while the owner is disabled?",opts:["Key Person Insurance","Buy-Sell Agreement","Business Overhead Expense (BOE)","Group Disability Plan"],ans:2,exp:"BOE covers the BUSINESS overhead expenses — NOT the owner's income. It allows the business to keep its doors open until the owner returns or can sell the business.",cat:"business"},
+  {q:"Under a Disability Buy-Sell agreement, premiums are:",opts:["Tax-deductible and benefits are taxable","Not tax-deductible but benefits are received tax-free","Tax-deductible and benefits are also tax-free","Set by the government"],ans:1,exp:"For a Disability Buy-Sell, premiums are NOT tax-deductible. However, benefits are received income TAX-FREE. The policy typically pays installment benefits to the corporation for up to a year, then a lump sum.",cat:"business"},
+];
+
+let quizQueue = [];
+let quizIdx = 0;
+let quizCorrect = 0;
+let quizAnswered = false;
+let quizCatFilter = 'all';
+
+function setQuizCat(btn, cat) {
+  quizCatFilter = cat;
+  document.querySelectorAll('#quizCatSelect .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  startQuiz();
+}
+
+function startQuiz() {
+  let pool = quizCatFilter === 'all' ? [...quizBank] : quizBank.filter(q => q.cat === quizCatFilter);
+  // Shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [pool[i],pool[j]] = [pool[j],pool[i]];
+  }
+  quizQueue = pool.slice(0, Math.min(20, pool.length));
+  quizIdx = 0;
+  quizCorrect = 0;
+  document.getElementById('quizScorePanel').classList.remove('show');
+  document.getElementById('quizArea').style.display = 'block';
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  if (quizIdx >= quizQueue.length) {
+    showScore();
+    return;
+  }
+  quizAnswered = false;
+  const q = quizQueue[quizIdx];
+  const total = quizQueue.length;
+  document.getElementById('quizQNum').textContent = `QUESTION ${quizIdx+1} OF ${total}`;
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizProgressFill').style.width = `${(quizIdx/total)*100}%`;
+  document.getElementById('quizExplain').classList.remove('show');
+  document.getElementById('quizExplain').textContent = '';
+  document.getElementById('quizNextBtn').style.display = 'none';
+
+  const opts = document.getElementById('quizOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => answerQ(i);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQ(chosen) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQueue[quizIdx];
+  const buttons = document.querySelectorAll('.quiz-opt');
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === chosen && chosen !== q.ans) btn.classList.add('wrong');
+  });
+  if (chosen === q.ans) quizCorrect++;
+  const exp = document.getElementById('quizExplain');
+  exp.textContent = '💡 ' + q.exp;
+  exp.classList.add('show');
+  document.getElementById('quizNextBtn').style.display = 'inline-block';
+}
+
+function nextQuizQ() {
+  quizIdx++;
+  renderQuizQ();
+}
+
+function showScore() {
+  const total = quizQueue.length;
+  const pct = Math.round((quizCorrect / total) * 100);
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('quizScorePanel').classList.add('show');
+  document.getElementById('scoreNum').textContent = pct + '%';
+  document.getElementById('scoreCorrect').textContent = quizCorrect;
+  document.getElementById('scoreWrong').textContent = total - quizCorrect;
+  document.getElementById('scoreTotal').textContent = total;
+
+  const color = pct >= 80 ? 'var(--accent2)' : pct >= 60 ? 'var(--accent)' : 'var(--accent4)';
+  document.getElementById('scoreNum').style.color = color;
+}
+
+// ==================== MATCHING ====================
+const matchPairs = [
+  {term:"Elimination Period",def:"Deductible in TIME — period before benefits begin"},
+  {term:"Own Occupation",def:"EASIEST: can't do YOUR OWN job duties"},
+  {term:"Any Occupation",def:"HARDEST: can't do ANY job you're suited for"},
+  {term:"COLA Rider",def:"Adjusts PAID benefits using CPI"},
+  {term:"GIO",def:"Buy MORE coverage without evidence of insurability"},
+  {term:"Presumptive Disability",def:"Loss of 2 limbs/sight/hearing — immediate benefits"},
+  {term:"BOE Insurance",def:"Pays business OVERHEAD expenses (not owner's income)"},
+  {term:"Key Person",def:"Business is owner, payor, and beneficiary — tax-free benefit"},
+  {term:"Residual Disability",def:"Back to work at reduced income — proportional benefit"},
+  {term:"Recurrent Disability",def:"Same disability returns — NO new elimination period"},
+  {term:"20 days",def:"Time to file Notice of Claim"},
+  {term:"90 days",def:"Time to file Proof of Loss"},
+  {term:"15 days",def:"Insurer must send Claim Forms"},
+  {term:"45 days",def:"Insurer responds to Reinstatement or auto-reinstates"},
+  {term:"5 months",def:"SSDI waiting period before benefits begin"},
+  {term:"Waiver of Premium",def:"Stops premium payments while disabled"},
+  {term:"Probationary Period",def:"30 days — no coverage for SICKNESS when policy starts"},
+  {term:"Partial Disability",def:"50% benefit for max 6 months when can't do 1+ duties"},
+];
+
+let matchSelected = null;
+let matchPairsLeft = 0;
+let matchMatched = 0;
+
+function startMatch() {
+  // Pick 6 random pairs
+  const shuffled = [...matchPairs].sort(() => Math.random()-0.5).slice(0,6);
+  matchPairsLeft = shuffled.length;
+  matchMatched = 0;
+  document.getElementById('matchScore').textContent = '0';
+  document.getElementById('matchTotal').textContent = shuffled.length;
+  matchSelected = null;
+
+  // Create terms and defs as separate cards, shuffled
+  const terms = shuffled.map((p,i) => ({id:i, text:p.term, type:'term'}));
+  const defs  = shuffled.map((p,i) => ({id:i, text:p.def, type:'def'}));
+  const all = [...terms, ...defs].sort(() => Math.random()-0.5);
+
+  const grid = document.getElementById('matchGrid');
+  grid.innerHTML = '';
+  all.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'match-card';
+    div.textContent = item.text;
+    const badge = document.createElement('span');
+    badge.className = 'term-type';
+    badge.textContent = item.type === 'term' ? 'TERM' : 'DEF';
+    div.appendChild(badge);
+    div.dataset.id = item.id;
+    div.dataset.type = item.type;
+    div.onclick = () => selectMatchCard(div, item);
+    grid.appendChild(div);
+  });
+}
+
+function selectMatchCard(el, item) {
+  if (el.classList.contains('matched') || el.classList.contains('disabled')) return;
+
+  if (!matchSelected) {
+    el.classList.add('selected');
+    matchSelected = {el, item};
+    return;
+  }
+
+  // Check if same type clicked
+  if (matchSelected.item.type === item.type) {
+    matchSelected.el.classList.remove('selected');
+    el.classList.add('selected');
+    matchSelected = {el, item};
+    return;
+  }
+
+  // Check if matching pair
+  if (matchSelected.item.id === item.id) {
+    // Match!
+    matchSelected.el.classList.remove('selected');
+    matchSelected.el.classList.add('matched');
+    el.classList.add('matched');
+    matchMatched++;
+    document.getElementById('matchScore').textContent = matchMatched;
+    matchSelected = null;
+    if (matchMatched === matchPairsLeft) {
+      setTimeout(() => {
+        alert('🎉 All pairs matched! Great work!');
+        startMatch();
+      }, 400);
+    }
+  } else {
+    // No match
+    matchSelected.el.classList.remove('selected');
+    matchSelected.el.classList.add('wrong-shake');
+    el.classList.add('wrong-shake');
+    const prev = matchSelected.el;
+    setTimeout(() => {
+      prev.classList.remove('wrong-shake');
+      el.classList.remove('wrong-shake');
+    }, 500);
+    matchSelected = null;
+  }
+}
+
+// ==================== TABS ====================
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  [...document.querySelectorAll('nav button')].find(b => b.textContent.toLowerCase().includes(id.substring(0,4))) && 
+    [...document.querySelectorAll('nav button')].find(b => b.textContent.toLowerCase().includes(id.substring(0,4))).classList.add('active');
+
+  // Fix nav active properly
+  const labels = {flashcards:'flash',quiz:'quiz',match:'match',cheatsheet:'cheat'};
+  document.querySelectorAll('nav button').forEach(b => {
+    if (b.textContent.toLowerCase().includes(labels[id])) b.classList.add('active');
+  });
+}
+
+// ==================== INIT ====================
+renderCard();
+startQuiz();
+startMatch();
+</script>
+</body>
+</html>
